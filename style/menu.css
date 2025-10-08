@@ -1,0 +1,406 @@
+:root {
+    --cor-dourada: #CAB475;
+    --cor-texto-principal: #333;
+    --cor-texto-secundario: #555;
+    --cor-fundo: #FFFFFF;
+    --fonte-principal: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- 2. CABEÇALHO E NAVEGAÇÃO --- */
+.cabecalho {
+    position: -webkit-sticky; /* Para compatibilidade com Safari */
+    position: sticky;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--cor-borda-suave); 
+    background-color: var(--cor-fundo); 
+    z-index: 2000;
+    top: 0;
+}
+
+.navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.logo img {
+    height: 35px;
+}
+
+/* --- 3. MENU PRINCIPAL --- */
+.menu-principal {
+    display: flex;
+    gap: 40px;
+}
+
+.menu-item {
+    position: static;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    font-weight: 400;
+    color: var(--cor-texto-principal);
+    cursor: pointer;
+    transition: color 0.3s ease;
+    position: relative; /* Posição para o sublinhado */
+}
+
+.menu-link:hover {
+    color: var(--cor-texto-principal);
+}
+
+.menu-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--cor-texto-secundario);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* --- 4. ESTADO ATIVO DO MENU --- */x
+.menu-item.ativo .menu-link {
+    color: var(--cor-texto-principal);
+}
+
+.menu-item.ativo .menu-link::after {
+    transform: scaleX(1);
+}
+
+.menu-item .seta {
+    transition: transform 0.3s ease;
+}
+
+.menu-item.ativo .seta {
+    transform: rotate(180deg);
+}
+
+/* --- 5. SUBMENU (REFEITO PARA LARGURA TOTAL) --- */
+.submenu-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-fundo);
+    border-top: 1px solid var(--cor-borda-suave);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    z-index: 1000;
+}
+
+.menu-item.ativo .submenu-container {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Novo wrapper para centralizar o conteúdo */
+.submenu-conteudo {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 0; /* <<-- ALTERE ESTA LINHA */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha o conteúdo à esquerda */
+}
+
+.submenu-titulo {
+    font-size: 18px;
+    font-weight: 400;   
+    color: var(--cor-texto-principal);
+    margin-bottom: 10px;
+    border-bottom: 4px solid var(--cor-dourada); /* Adiciona o sublinhado dourado */
+    padding-bottom: 4px;
+}
+
+.submenu-descricao {
+    font-size: 18px;
+    color: var(--cor-texto-principal);
+    padding-bottom: 50px;
+}
+
+.submenu-lista li a {
+    display: block;
+    padding: 10px 0;
+    font-size: 18px; /* Aumenta o tamanho da fonte como na imagem */
+    font-weight: 400;
+    color: var(--cor-texto-principal);
+    transition: color 0.3s ease;
+}
+
+.submenu-lista li a:hover {
+    color: var(--cor-dourada);
+}
+
+/* --- 6. BOTÃO "SAIBA MAIS" --- */
+.botao-contato {
+    background-color: var(--cor-dourada);
+    color: var(--cor-fundo);
+    padding: 12px 24px;
+    border-radius: 1px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaçamento entre o texto e a seta */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* Necessário para posicionar o ícone/seta */
+}
+
+.botao-contato:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.icone-seta-img {
+    width: 14px;  /* Defina o tamanho desejado para a seta */
+    height: 14px;
+}
+
+/* --- 7. NAVEGAÇÃO MOBILE --- */
+
+/* O menu e o botão hamburger ficam escondidos por padrão em telas grandes */
+.menu-mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-fundo);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px;
+    /* Efeito de transição */
+    transform: translateX(100%);
+    transition: transform 0.4s ease-in-out;
+}
+
+.menu-mobile-overlay.ativo {
+    transform: translateX(0%);
+}
+
+.botao-hamburger {
+    display: none; /* Escondido no desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 10; /* Garante que fique clicável */
+}
+
+.botao-hamburger .linha {
+    display: block;
+    width: 28px; /* Largura das linhas */
+    height: 4px; /* <<-- Deixa a linha mais fina */
+    background-color: #555; /* <<-- Um cinza mais suave */
+    margin: 5px 0; /* Espaçamento entre as linhas */
+    transition: all 0.3s ease-in-out; /* Adiciona uma transição suave */
+}
+
+.logo {
+    display: flex; /* Ajuda no alinhamento vertical */
+    align-items: center;
+}
+
+.logo img {
+    height: auto; /* Mantém a proporção da imagem */
+    max-width: 150px; /* <<-- AJUSTE ESTE VALOR PARA O TAMANHO DESEJADO */
+}
+
+
+/* Estilos do conteúdo do menu mobile */
+.menu-mobile-header {
+    text-align: right;
+}
+.botao-fechar {
+    background: none;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+    color: var(--cor-texto-principal);
+}
+
+.mobile-menu-trigger,
+.mobile-menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    font-size: 24px;
+    font-family: var(--fonte-principal);
+    color: var(--cor-texto-principal);
+    cursor: pointer;
+    text-align: left;
+}
+
+.mobile-menu-link {
+    text-decoration: none;
+}
+
+/* Estilo da seta */
+.seta-mobile {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.mobile-submenu {
+    list-style: none;
+    padding-left: 0px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+}
+
+/* Estilo dos links do submenu */
+.mobile-submenu li a {
+    display: block;
+    padding: 12px 0;
+    color: var(--cor-texto-secundario);
+    text-decoration: none;
+    font-size: 18px;
+}
+.mobile-submenu li a:hover {
+    color: var(--cor-dourada);
+}
+
+.mobile-menu-item.aberto > .mobile-submenu {
+    max-height: 500px; /* Um valor alto para permitir que o conteúdo apareça */
+}
+
+.mobile-menu-item.aberto .seta-mobile {
+    transform: rotate(90deg); /* Gira a seta */
+}
+
+.menu-mobile-nav {
+    flex-grow: 1; /* Ocupa o espaço disponível no meio */
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+}
+.menu-mobile-nav ul {
+    width: 100%;
+}
+.menu-mobile-nav li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+    padding: 15px 0;
+    color: var(--cor-texto-principal);
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+.menu-mobile-nav li a i {
+    font-size: 18px;
+}
+
+.menu-mobile-footer {
+    padding-bottom: 20px;
+}
+.btn-planeje-ja {
+    display: block;
+    width: 100%;
+    background-color: var(--cor-dourada);
+    color: var(--cor-fundo);
+    text-align: center;
+    padding: 15px;
+    border-radius: 1px;
+    font-size: 18px;
+    font-weight: 500;
+}
+.btn-planeje-ja i {
+    margin-left: 10px;
+}
+
+
+/* ▼▼▼ A MEDIA QUERY ÚNICA ▼▼▼ */
+@media (max-width: 992px) {
+    /* Esconde o menu de desktop */
+    .menu-principal,
+    .botao-contato {
+        display: none;
+    }
+
+    /* Mostra o botão hamburger */
+    .botao-hamburger {
+        display: block;
+    }
+
+    /* Ajusta o padding do cabeçalho no mobile */
+    .cabecalho {
+        padding: 15px 20px;
+    }
+    .logo img {
+        max-width: 120px;
+    }
+
+
+}
+
+/* --- 8. OVERLAY DE DESFOQUE DO SUBMENU --- */
+
+.page-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Cor preta com 40% de opacidade para o sombreamento */
+    background-color: rgba(0, 0, 0, 0.4);
+    
+    /* Efeito de desfoque no conteúdo que está ATRÁS do overlay */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px); /* Para Safari */
+
+    /* Garante que o overlay fique abaixo do menu (z-index: 2000) mas acima do resto */
+    z-index: 1999;
+    
+    /* Animação suave de fade-in/out */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.page-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+}
